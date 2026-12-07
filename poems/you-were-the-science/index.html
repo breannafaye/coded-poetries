@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>You were the science</title>
+  <style>
+    body {
+      font-family: "Arial", sans-serif;
+      background-color: #f8f4e3;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .container {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+    }
+    .line {
+      position: absolute;
+      font-size: 1.5rem;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      white-space: nowrap;
+    }
+    .connector {
+      position: absolute;
+      width: 2px;
+      height: 0;
+      background-color: #555;
+      transition: height 1s ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Poem Lines -->
+    <div class="line" id="line1" style="top: 10%; left: 20%;">You were the science</div>
+    <div class="line" id="line2" style="top: 20%; left: 40%;">to my complicated math</div>
+    <div class="line" id="line3" style="top: 30%; left: 70%;">The calm before the storm</div>
+    <div class="line" id="line4" style="top: 50%; left: 60%;">and the soft cry after the wrath</div>
+    <div class="line" id="line5" style="top: 60%; left: 30%;">Your skin was an open flame</div>
+    <div class="line" id="line6" style="top: 70%; left: 50%;">That I willingly let burn me</div>
+    <div class="line" id="line7" style="top: 80%; left: 40%;">Because getting too close</div>
+    <div class="line" id="line8" style="top: 90%; left: 70%;">Was never not an option</div>
+
+    <!-- Connectors -->
+    <div class="connector" id="conn1" style="top: 15%; left: 25%;"></div>
+    <div class="connector" id="conn2" style="top: 25%; left: 50%;"></div>
+    <div class="connector" id="conn3" style="top: 40%; left: 65%;"></div>
+    <div class="connector" id="conn4" style="top: 55%; left: 45%;"></div>
+    <div class="connector" id="conn5" style="top: 65%; left: 40%;"></div>
+    <div class="connector" id="conn6" style="top: 75%; left: 35%;"></div>
+  </div>
+
+  <script>
+    const lines = [
+      { id: "line1", delay: 0 },
+      { id: "line2", delay: 1000 },
+      { id: "line3", delay: 2000 },
+      { id: "line4", delay: 3000 },
+      { id: "line5", delay: 4000 },
+      { id: "line6", delay: 5000 },
+      { id: "line7", delay: 6000 },
+      { id: "line8", delay: 7000 },
+    ];
+
+    const connectors = [
+      { id: "conn1", delay: 1500, height: "10%" },
+      { id: "conn2", delay: 2500, height: "15%" },
+      { id: "conn3", delay: 3500, height: "20%" },
+      { id: "conn4", delay: 4500, height: "10%" },
+      { id: "conn5", delay: 5500, height: "15%" },
+      { id: "conn6", delay: 6500, height: "20%" },
+    ];
+
+    // Animate lines
+    lines.forEach((line) => {
+      setTimeout(() => {
+        document.getElementById(line.id).style.opacity = 1;
+      }, line.delay);
+    });
+
+    // Animate connectors
+    connectors.forEach((conn) => {
+      setTimeout(() => {
+        const el = document.getElementById(conn.id);
+        el.style.height = conn.height;
+      }, conn.delay);
+    });
+  </script>
+</body>
+</html>
